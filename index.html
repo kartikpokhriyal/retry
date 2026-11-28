@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spice Garden - Menu</title>
+  <style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #fff8f0;
+  color: #2d2a26;
+  font-family: system-ui, sans-serif;
+}
+
+/* ---------- Header ---------- */
+.header {
+  padding: 28px 16px;
+  text-align: center;
+  background: #d9480f;
+  color: white;
+}
+
+.header p {
+  margin-top: 6px;
+  opacity: 0.9;
+}
+
+.wrapper {
+  max-width: 1000px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+/* ---------- Hide the radio buttons (labels do the job) ---------- */
+.wrapper input[type="radio"] {
+  display: none;
+}
+
+/* ---------- Tabs ---------- */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tabs label {
+  padding: 8px 16px;
+  background: white;
+  border: 1px solid #e0d6cc;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.tabs label:hover {
+  border-color: #d9480f;
+}
+
+/* Highlight the tab whose radio button is checked */
+#t-all:checked      ~ .tabs label[for="t-all"],
+#t-starters:checked ~ .tabs label[for="t-starters"],
+#t-main:checked     ~ .tabs label[for="t-main"],
+#t-desserts:checked ~ .tabs label[for="t-desserts"],
+#t-drinks:checked   ~ .tabs label[for="t-drinks"] {
+  background: #d9480f;
+  border-color: #d9480f;
+  color: white;
+}
+
+/* ---------- Filtering: hide items that don't belong ---------- */
+#t-starters:checked ~ .menu .item:not(.starters) { display: none; }
+#t-main:checked     ~ .menu .item:not(.main)     { display: none; }
+#t-desserts:checked ~ .menu .item:not(.desserts) { display: none; }
+#t-drinks:checked   ~ .menu .item:not(.drinks)   { display: none; }
+
+/* ---------- Menu grid ---------- */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.item {
+  padding: 18px;
+  background: white;
+  border: 1px solid #eee3d8;
+  border-radius: 12px;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Hover effect - also pure CSS */
+.item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+}
+
+.icon {
+  font-size: 2.8rem;
+}
+
+.item h3 {
+  margin: 8px 0 6px;
+}
+
+.item p {
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  color: #6b635b;
+}
+
+.price {
+  display: inline-block;
+  padding: 4px 12px;
+  background: #fff0e6;
+  color: #d9480f;
+  border-radius: 14px;
+  font-weight: bold;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  margin-top: 30px;
+  padding: 20px;
+  text-align: center;
+  background: #2d2a26;
+  color: #ddd;
+  line-height: 1.8;
+}
+
+.footer a {
+  color: #ffa94d;
+}
+
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <h1>🍛 Spice Garden</h1>
+    <p>Fresh food, made to order</p>
+  </header>
+
+  <main class="wrapper">
+
+    <!-- Hidden radio buttons: CSS reads which one is checked -->
+    <input type="radio" name="tab" id="t-all" checked>
+    <input type="radio" name="tab" id="t-starters">
+    <input type="radio" name="tab" id="t-main">
+    <input type="radio" name="tab" id="t-desserts">
+    <input type="radio" name="tab" id="t-drinks">
+
+    <!-- Labels act as the tab buttons -->
+    <div class="tabs">
+      <label for="t-all">All</label>
+      <label for="t-starters">Starters</label>
+      <label for="t-main">Main Course</label>
+      <label for="t-desserts">Desserts</label>
+      <label for="t-drinks">Drinks</label>
+    </div>
+
+    <!-- Menu items. The second class (starters, main...) is used for filtering -->
+    <div class="menu">
+
+      <article class="item starters">
+        <div class="icon">🧀</div>
+        <h3>Paneer Tikka</h3>
+        <p>Smoky grilled cottage cheese with mint chutney.</p>
+        <span class="price">₹220</span>
+      </article>
+
+      <article class="item starters">
+        <div class="icon">🥟</div>
+        <h3>Veg Spring Roll</h3>
+        <p>Crispy rolls stuffed with fresh vegetables.</p>
+        <span class="price">₹150</span>
+      </article>
+
+      <article class="item starters">
+        <div class="icon">🍟</div>
+        <h3>French Fries</h3>
+        <p>Golden fries with peri-peri seasoning.</p>
+        <span class="price">₹120</span>
+      </article>
+
+      <article class="item main">
+        <div class="icon">🍛</div>
+        <h3>Veg Biryani</h3>
+        <p>Fragrant basmati rice slow-cooked with spices.</p>
+        <span class="price">₹240</span>
+      </article>
+
+      <article class="item main">
+        <div class="icon">🫓</div>
+        <h3>Butter Naan Combo</h3>
+        <p>Two butter naans with dal makhani.</p>
+        <span class="price">₹260</span>
+      </article>
+
+      <article class="item main">
+        <div class="icon">🥞</div>
+        <h3>Masala Dosa</h3>
+        <p>Crisp dosa with potato filling, sambar and chutney.</p>
+        <span class="price">₹130</span>
+      </article>
+
+      <article class="item main">
+        <div class="icon">🍕</div>
+        <h3>Veg Pizza</h3>
+        <p>Cheesy pizza topped with fresh vegetables.</p>
+        <span class="price">₹299</span>
+      </article>
+
+      <article class="item desserts">
+        <div class="icon">🍡</div>
+        <h3>Gulab Jamun</h3>
+        <p>Soft milk dumplings in warm sugar syrup.</p>
+        <span class="price">₹80</span>
+      </article>
+
+      <article class="item desserts">
+        <div class="icon">🍨</div>
+        <h3>Ice Cream</h3>
+        <p>Vanilla, chocolate or strawberry scoops.</p>
+        <span class="price">₹90</span>
+      </article>
+
+      <article class="item drinks">
+        <div class="icon">☕</div>
+        <h3>Masala Chai</h3>
+        <p>Ginger and cardamom tea, served hot.</p>
+        <span class="price">₹30</span>
+      </article>
+
+      <article class="item drinks">
+        <div class="icon">🥭</div>
+        <h3>Mango Lassi</h3>
+        <p>Thick, chilled yogurt drink with ripe mango.</p>
+        <span class="price">₹70</span>
+      </article>
+
+      <article class="item drinks">
+        <div class="icon">🧋</div>
+        <h3>Cold Coffee</h3>
+        <p>Creamy iced coffee with a scoop of ice cream.</p>
+        <span class="price">₹110</span>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Call to order: <a href="tel:01145650666">+01145650666</a></p>
+    <p>Open daily 11:00 AM – 11:00 PM</p>
+  </footer>
+
+</body>
+</html>
